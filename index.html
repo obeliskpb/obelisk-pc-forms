@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Incident Report — Obelisk Pickleball Club</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:     #0d0d0d;
+      --paper:   #f5f1eb;
+      --accent:  #c9412b;
+      --mid:     #5a5248;
+      --rule:    #d6cfc5;
+      --success: #2b6e44;
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      min-height: 100vh;
+      padding: 0 1rem 4rem;
+      margin-top: 0;
+    }
+
+    /* ── Header ── */
+    header {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 2rem 1.8rem;
+      background: #0d0d0d;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+      margin-top: 2rem;
+    }
+
+    .logo-wrap {
+      flex-shrink: 0;
+    }
+
+    .club-logo {
+      height: 48px;
+      width: auto;
+      display: block;
+      border-radius: 3px;
+    }
+
+    .header-text {}
+    .form-title {
+      font-size: .78rem;
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: #c9412b;
+      margin-top: .3rem;
+    }
+
+    /* ── Intro ── */
+    .intro {
+      max-width: 760px;
+      margin: 2rem auto 0;
+      background: #fff;
+      border: 1.5px solid var(--rule);
+      border-left: 4px solid var(--accent);
+      padding: 1.1rem 1.4rem;
+      font-size: .92rem;
+      color: var(--mid);
+      line-height: 1.6;
+      border-radius: 2px;
+    }
+    .intro strong { color: var(--ink); }
+
+    /* ── Form card ── */
+    .form-card {
+      max-width: 760px;
+      margin: 2rem auto 0;
+      background: #fff;
+      border: 1.5px solid var(--rule);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .section-header {
+      background: var(--ink);
+      color: #fff;
+      padding: .6rem 1.5rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: .1em;
+    }
+
+    .section-body {
+      padding: 1.6rem 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem 1.4rem;
+    }
+
+    .field { display: flex; flex-direction: column; gap: .35rem; }
+    .field.full { grid-column: 1 / -1; }
+
+    label {
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+    label .req { color: var(--accent); margin-left: 2px; }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="date"],
+    input[type="time"],
+    select,
+    textarea {
+      width: 100%;
+      padding: .6rem .8rem;
+      border: 1.5px solid var(--rule);
+      border-radius: 2px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .93rem;
+      color: var(--ink);
+      background: #faf9f7;
+      transition: border-color .15s, box-shadow .15s;
+      appearance: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(13,13,13,.07);
+      background: #fff;
+    }
+
+    textarea { resize: vertical; min-height: 90px; }
+
+    /* checkbox group */
+    .check-group { display: flex; flex-wrap: wrap; gap: .5rem .8rem; }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      font-size: .88rem;
+      cursor: pointer;
+    }
+    .check-item input[type="checkbox"] {
+      width: 16px; height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* radio group */
+    .radio-group { display: flex; flex-wrap: wrap; gap: .5rem .8rem; }
+    .radio-item {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      font-size: .88rem;
+      cursor: pointer;
+    }
+    .radio-item input[type="radio"] {
+      width: 16px; height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* divider between sections */
+    .form-card + .form-card { margin-top: 1.2rem; }
+
+    /* submit row */
+    .submit-row {
+      max-width: 760px;
+      margin: 1.6rem auto 0;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .btn-submit {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: .85rem 2.4rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: .12em;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background .15s, transform .1s;
+    }
+    .btn-submit:hover { background: #a8341f; }
+    .btn-submit:active { transform: scale(.98); }
+    .btn-submit:disabled { background: #bbb; cursor: not-allowed; }
+
+    .privacy-note {
+      font-size: .75rem;
+      color: var(--mid);
+      text-align: right;
+      max-width: 760px;
+      margin: .6rem auto 0;
+    }
+
+    /* ── Success banner ── */
+    #success-banner {
+      display: none;
+      max-width: 760px;
+      margin: 2rem auto;
+      background: #eef7f1;
+      border: 1.5px solid #9fcfb0;
+      border-left: 4px solid var(--success);
+      padding: 1.2rem 1.5rem;
+      border-radius: 2px;
+      font-size: .95rem;
+      color: #1a3f2b;
+    }
+    #success-banner strong { font-weight: 600; }
+
+    /* ── Error msg ── */
+    #error-msg {
+      display: none;
+      max-width: 760px;
+      margin: 1.2rem auto 0;
+      background: #fff0ee;
+      border: 1.5px solid #f0b0a8;
+      border-left: 4px solid var(--accent);
+      padding: 1rem 1.4rem;
+      border-radius: 2px;
+      font-size: .88rem;
+      color: #7a1f13;
+    }
+
+    /* spinner */
+    .spinner {
+      display: inline-block;
+      width: 18px; height: 18px;
+      border: 2px solid rgba(255,255,255,.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      vertical-align: middle;
+      margin-right: .4rem;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 560px) {
+      .section-body { grid-template-columns: 1fr; }
+      .field.full { grid-column: 1; }
+      header { flex-direction: column; align-items: flex-start; gap: .8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-wrap">
+      <img src="data:image/jpeg;base64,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6+Iv/QxX9o3wL/5JZ4d/69U/lX8WukypBqlnNKcJHNGzH2DAmv6g/hX+3Z+z34b8CaRo1/q8gmtYERsIvUDn+KgD9Hn6mvxT/wCCwv8AyJfhL/r/AD/6KNfZx/4KDfs3kn/icS/98L/8VX5ef8FKv2ivhl8bPCfhy28B3zXUlnel5AwAIXyyM8E96Bn45SfeNTWsrQzRzIcNGwYfUHNQv96kQ4bNAj+rz/gnn8TB8Qf2fNGtZZfMudDijtpOcncQW5/Ovu6v5uP+Cbv7UHhT4K3Gs+H/AB3eNbaZfMZlIGfnVAqjBIr9bv8Ah4F+zf8A9BmT/vhf/i6Bneftf/DxfiT8BvE2hJH5lz9nLQ8chgQTj8BX8gmr2cthf3NnKMNBK6EH/ZYiv6r9U/b2/Zuv7Ka0bWHZJUZSCq9xj+9X80vx6PhV/idrcvg2f7RpU0pkicgDO87j0JHU0AeLUUUUCCiiigD/0fw/ooooAKKKKACiiigByuyHKnBqTzXY5J5qGigDdsfEOs6aoWwvJIAOmxsVdm8ZeJ7hSs+pTuD1Bc1ytLk0ATyzyTMXlYsx7k81CWptFABRRRQAUUUUAOQ4YGpzJklhjmq1FAEpf2FJ5nsKjooAk8z2FHmewqOigBxZj3ptFFABRRRQAUUUUAWVcbADjikLjPrVeigCfzF9KPMX0qCigCfzF9KPMX0qCigCyk21gynaR3qN5C4CkDgnnuaiooAKUHBzSUUATAq3J4Ip2/3FV6KALO8+oo3n1FVqKALO8+oo3n1FVqKALO8+oqJnJNR0UAFFFFADlIHWnb/ao6KB3HZHpTaKKAuFFFFAgpQSOlJRQBYgup7aQSwOUcdCOtdQnjzxakQhXVbgIBgDecVx9FAGrea1ql+269uZJj/tHNZjOzck02igAooooAKKKKACrCy4UCq9FAFrzqjkk3DFQ0UAFFFFAEisDwxxT8J/eqCigCbCf3qYxxwKZRQAUUUUAFFFFAH/0vw/ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/9P8P6KKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//Z" alt="Obelisk Pickleball Club" class="club-logo" />
+    </div>
+    <div class="header-text">
+      <div class="form-title">Incident &amp; Injury Report Form</div>
+    </div>
+  </header>
+
+  <div class="intro">
+    <strong>Please complete this form as soon as possible after any incident, injury, or near-miss.</strong>
+    All reports are confidential and used solely to improve safety at our facilities. Fields marked <span style="color:var(--accent)">*</span> are required.
+  </div>
+
+  <div id="error-msg"></div>
+  <div id="success-banner">
+    <strong>✓ Report submitted successfully.</strong><br>
+    Thank you for taking the time to report this incident. Our safety officer will review your submission and may follow up if additional information is needed.
+  </div>
+
+  <form id="incidentForm" novalidate>
+
+    <!-- Section 1: Reporter -->
+    <div class="form-card">
+      <div class="section-header">1 — Reporter Details</div>
+      <div class="section-body">
+        <div class="field">
+          <label>First Name <span class="req">*</span></label>
+          <input type="text" name="firstName" required placeholder="Jane" />
+        </div>
+        <div class="field">
+          <label>Last Name <span class="req">*</span></label>
+          <input type="text" name="lastName" required placeholder="Smith" />
+        </div>
+        <div class="field">
+          <label>Email Address <span class="req">*</span></label>
+          <input type="email" name="email" required placeholder="jane@example.com" />
+        </div>
+        <div class="field">
+          <label>Phone Number</label>
+          <input type="text" name="phone" placeholder="04XX XXX XXX" />
+        </div>
+        <div class="field full">
+          <label>Are you the injured / affected person? <span class="req">*</span></label>
+          <div class="radio-group">
+            <label class="radio-item"><input type="radio" name="isAffected" value="Yes" required /> Yes</label>
+            <label class="radio-item"><input type="radio" name="isAffected" value="No" /> No — I am reporting on behalf of someone else</label>
+          </div>
+        </div>
+        <div class="field full" id="thirdPartyRow" style="display:none">
+          <label>Name of Affected Person</label>
+          <input type="text" name="affectedName" placeholder="Full name of the person involved" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: Incident Info -->
+    <div class="form-card">
+      <div class="section-header">2 — Incident Details</div>
+      <div class="section-body">
+        <div class="field">
+          <label>Date of Incident <span class="req">*</span></label>
+          <input type="date" name="incidentDate" required />
+        </div>
+        <div class="field">
+          <label>Approximate Time <span class="req">*</span></label>
+          <input type="time" name="incidentTime" required />
+        </div>
+        <div class="field full">
+          <label>Location / Court <span class="req">*</span></label>
+          <select name="location" required>
+            <option value="" disabled selected>— Select location —</option>
+            <option>Court 1</option>
+            <option>Court 2</option>
+            <option>Court 3</option>
+            <option>Court 4</option>
+            <option>Clubhouse / Indoor area</option>
+            <option>Car park</option>
+            <option>Other / Unknown</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label>Type of Incident <span class="req">*</span></label>
+          <select name="incidentType" required>
+            <option value="" disabled selected>— Select type —</option>
+            <option>Injury — player (self)</option>
+            <option>Injury — another player</option>
+            <option>Near-miss (no injury)</option>
+            <option>Property damage</option>
+            <option>Hazard / unsafe condition</option>
+            <option>Behavioural / conduct issue</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label>Body Part(s) Affected (if applicable)</label>
+          <div class="check-group">
+            <label class="check-item"><input type="checkbox" name="bodyPart" value="Head/Face" /> Head / Face</label>
+            <label class="check-item"><input type="checkbox" name="bodyPart" value="Neck/Shoulder" /> Neck / Shoulder</label>
+            <label class="check-item"><input type="checkbox" name="bodyPart" value="Arm/Elbow" /> Arm / Elbow</label>
+            <label class="check-item"><input type="checkbox" name="bodyPart" value="Wrist/Hand" /> Wrist / Hand</label>
+            <label class="check-item"><input type="checkbox" name="bodyPart" value="Back/Spine" /> Back / Spine</label>
+            <label class="check-item"><input type="checkbox" name="bodyPart" value="Hip/Groin" /> Hip / Groin</label>
+            <label class="check-item"><input type="checkbox" name="bodyPart" value="Knee" /> Knee</label>
+            <label class="check-item"><input type="checkbox" name="bodyPart" value="Ankle/Foot" /> Ankle / Foot</label>
+            <label class="check-item"><input type="checkbox" name="bodyPart" value="Other" /> Other</label>
+          </div>
+        </div>
+        <div class="field full">
+          <label>Describe what happened <span class="req">*</span></label>
+          <textarea name="description" required placeholder="Please describe the sequence of events leading to the incident, what occurred, and the immediate outcome…"></textarea>
+        </div>
+        <div class="field full">
+          <label>What do you believe caused the incident?</label>
+          <textarea name="cause" placeholder="E.g. wet court surface, collision with another player, equipment failure…"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 3: Medical -->
+    <div class="form-card">
+      <div class="section-header">3 — Medical &amp; First Aid</div>
+      <div class="section-body">
+        <div class="field full">
+          <label>Was first aid administered? <span class="req">*</span></label>
+          <div class="radio-group">
+            <label class="radio-item"><input type="radio" name="firstAid" value="Yes" required /> Yes</label>
+            <label class="radio-item"><input type="radio" name="firstAid" value="No" /> No</label>
+            <label class="radio-item"><input type="radio" name="firstAid" value="Not required" /> Not required</label>
+          </div>
+        </div>
+        <div class="field full">
+          <label>Did the person seek further medical attention?</label>
+          <div class="radio-group">
+            <label class="radio-item"><input type="radio" name="medicalAttention" value="Yes — GP/doctor" /> Yes — GP / Doctor</label>
+            <label class="radio-item"><input type="radio" name="medicalAttention" value="Yes — Hospital/ED" /> Yes — Hospital / ED</label>
+            <label class="radio-item"><input type="radio" name="medicalAttention" value="Yes — Ambulance called" /> Yes — Ambulance called</label>
+            <label class="radio-item"><input type="radio" name="medicalAttention" value="No" /> No</label>
+          </div>
+        </div>
+        <div class="field full">
+          <label>First Aid / Medical notes</label>
+          <textarea name="medicalNotes" placeholder="Name of first aider, treatment provided, hospital attended, etc."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 4: Witnesses -->
+    <div class="form-card">
+      <div class="section-header">4 — Witnesses</div>
+      <div class="section-body">
+        <div class="field full">
+          <label>Were there any witnesses?</label>
+          <div class="radio-group">
+            <label class="radio-item"><input type="radio" name="witnesses" value="Yes" /> Yes</label>
+            <label class="radio-item"><input type="radio" name="witnesses" value="No" /> No</label>
+            <label class="radio-item"><input type="radio" name="witnesses" value="Unknown" /> Unknown</label>
+          </div>
+        </div>
+        <div class="field full">
+          <label>Witness name(s) and contact details (if known)</label>
+          <textarea name="witnessDetails" placeholder="Name, phone or email for each witness…"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 5: Prevention -->
+    <div class="form-card">
+      <div class="section-header">5 — Prevention &amp; Follow-up</div>
+      <div class="section-body">
+        <div class="field full">
+          <label>Suggested corrective action or prevention measures</label>
+          <textarea name="prevention" placeholder="How could this incident have been prevented? What changes would help?"></textarea>
+        </div>
+        <div class="field full">
+          <label>Any other comments or information?</label>
+          <textarea name="otherComments" placeholder="Anything else the club should know…"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="submit-row">
+      <button type="submit" class="btn-submit" id="submitBtn">Submit Report</button>
+    </div>
+    <p class="privacy-note">Your information is stored securely and accessed only by authorised club officials.</p>
+
+  </form>
+
+  <script>
+    // ── Toggle third-party name field ──
+    document.querySelectorAll('[name="isAffected"]').forEach(r => {
+      r.addEventListener('change', () => {
+        document.getElementById('thirdPartyRow').style.display =
+          r.value === 'No' && r.checked ? 'block' : (r.value === 'Yes' && r.checked ? 'none' : document.getElementById('thirdPartyRow').style.display);
+      });
+    });
+
+    // ── Set today as default date ──
+    document.querySelector('[name="incidentDate"]').valueAsDate = new Date();
+
+    // ── Form submit ──
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzj4gUz5NIlAgV-EDoPhQtS9sIhkWFnrnjl7lt1XLIIMxSurr5pzdW6pgmbfcHgKqEVDg/exec'; // ← Replace this
+
+    document.getElementById('incidentForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const form = e.target;
+      const btn  = document.getElementById('submitBtn');
+      const errDiv = document.getElementById('error-msg');
+      errDiv.style.display = 'none';
+
+      // Collect checkboxes (multiple values)
+      const bodyParts = [...form.querySelectorAll('[name="bodyPart"]:checked')].map(c => c.value).join(', ');
+
+      const payload = {
+        timestamp:        new Date().toISOString(),
+        firstName:        form.firstName.value.trim(),
+        lastName:         form.lastName.value.trim(),
+        email:            form.email.value.trim(),
+        phone:            form.phone.value.trim(),
+        isAffected:       form.isAffected.value,
+        affectedName:     form.affectedName ? form.affectedName.value.trim() : '',
+        incidentDate:     form.incidentDate.value,
+        incidentTime:     form.incidentTime.value,
+        location:         form.location.value,
+        incidentType:     form.incidentType.value,
+        bodyParts:        bodyParts,
+        description:      form.description.value.trim(),
+        cause:            form.cause.value.trim(),
+        firstAid:         form.querySelector('[name="firstAid"]:checked')?.value || '',
+        medicalAttention: form.querySelector('[name="medicalAttention"]:checked')?.value || '',
+        medicalNotes:     form.medicalNotes.value.trim(),
+        witnesses:        form.querySelector('[name="witnesses"]:checked')?.value || '',
+        witnessDetails:   form.witnessDetails.value.trim(),
+        prevention:       form.prevention.value.trim(),
+        otherComments:    form.otherComments.value.trim(),
+      };
+
+      // Basic validation
+      const required = ['firstName','lastName','email','incidentDate','incidentTime'];
+      for (const k of required) {
+        if (!payload[k]) {
+          errDiv.textContent = 'Please fill in all required fields.';
+          errDiv.style.display = 'block';
+          errDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+      }
+      if (!form.querySelector('[name="isAffected"]:checked')) {
+        errDiv.textContent = 'Please indicate whether you are the affected person.';
+        errDiv.style.display = 'block';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span>Submitting…';
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method:  'POST',
+          mode:    'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body:    JSON.stringify(payload),
+        });
+
+        form.style.display = 'none';
+        document.querySelector('.submit-row').style.display = 'none';
+        document.querySelector('.privacy-note').style.display = 'none';
+        document.getElementById('success-banner').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      } catch (err) {
+        errDiv.textContent = 'Submission failed. Please try again or contact the club directly.';
+        errDiv.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Submit Report';
+      }
+    });
+  </script>
+</body>
+</html>
